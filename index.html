@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dev Second Brain</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <h1>Dev Second Brain</h1>
+      <span class="subtitle">Personal Dictionary, Journal, Habits &amp; Resources</span>
+    </div>
+
+    <div class="header-actions">
+      <button id="export-btn" type="button" class="btn secondary">Export JSON</button>
+      <label for="import-file" class="btn secondary file-label">Import JSON</label>
+      <input id="import-file" type="file" accept=".json,application/json" hidden />
+      <button id="reset-btn" type="button" class="btn danger">Reset to Seed</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Second Brain sections">
+    <button class="tab active" data-tab="dictionary" role="tab" aria-selected="true">Dictionary</button>
+    <button class="tab" data-tab="journal" role="tab" aria-selected="false">Journal</button>
+    <button class="tab" data-tab="habits" role="tab" aria-selected="false">Habits</button>
+    <button class="tab" data-tab="resources" role="tab" aria-selected="false">Resources</button>
+  </nav>
+
+  <main class="container">
+    <p id="status-msg" class="status-msg" aria-live="polite"></p>
+
+    <!-- DICTIONARY -->
+    <section id="tab-dictionary" class="panel active" role="tabpanel">
+      <div class="panel-header">
+        <h2>Dictionary <span id="dict-count" class="badge">0</span></h2>
+        <input id="dict-search" type="search" placeholder="Search words or definitions..." autocomplete="off" />
+      </div>
+
+      <form id="dict-form" class="card form-row">
+        <input id="dict-word" type="text" placeholder="Word or term" required />
+        <input id="dict-def" type="text" placeholder="Definition" required />
+        <button type="submit" class="btn primary">Add / Update</button>
+      </form>
+
+      <div id="dict-list" class="grid-list"></div>
+    </section>
+
+    <!-- JOURNAL -->
+    <section id="tab-journal" class="panel" role="tabpanel" hidden>
+      <div class="panel-header">
+        <h2>Journal</h2>
+        <input id="journal-date" type="date" />
+      </div>
+
+      <div class="two-col">
+        <!-- Thoughts -->
+        <div class="card">
+          <h3>Thoughts</h3>
+          <form id="thought-form" class="stack-form">
+            <textarea id="thought-text" rows="2" placeholder="Write a thought..." required></textarea>
+            <div class="form-row">
+              <input id="thought-category" type="text" placeholder="Category (e.g. Personal)" value="Personal" />
+              <button type="submit" class="btn primary">Add Thought</button>
+            </div>
+          </form>
+          <ul id="thought-list" class="item-list"></ul>
+        </div>
+
+        <!-- Tasks -->
+        <div class="card">
+          <h3>Tasks</h3>
+          <form id="task-form" class="stack-form">
+            <input id="task-title" type="text" placeholder="Task title..." required />
+            <div class="form-row">
+              <select id="task-priority">
+                <option value="High">High</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Low">Low</option>
+              </select>
+              <button type="submit" class="btn primary">Add Task</button>
+            </div>
+          </form>
+          <ul id="task-list" class="item-list"></ul>
+        </div>
+      </div>
+
+      <!-- Check-ins -->
+      <div class="card">
+        <h3>Check-ins</h3>
+        <form id="checkin-form" class="form-row">
+          <input id="checkin-note" type="text" placeholder="Mood, energy, or daily check-in note..." required />
+          <button type="submit" class="btn primary">Add Check-in</button>
+        </form>
+        <ul id="checkin-list" class="item-list"></ul>
+      </div>
+    </section>
+
+    <!-- HABITS -->
+    <section id="tab-habits" class="panel" role="tabpanel" hidden>
+      <div class="panel-header">
+        <h2>Habits</h2>
+        <input id="habit-date" type="date" />
+      </div>
+
+      <form id="habit-form" class="card form-row">
+        <input id="habit-name" type="text" placeholder="New habit (e.g. study 6 hours)" required />
+        <button type="submit" class="btn primary">Add Habit</button>
+      </form>
+
+      <ul id="habit-list" class="item-list"></ul>
+    </section>
+
+    <!-- RESOURCES -->
+    <section id="tab-resources" class="panel" role="tabpanel" hidden>
+      <div class="panel-header">
+        <h2>Resources</h2>
+      </div>
+
+      <form id="resource-form" class="card form-row">
+        <input id="resource-title" type="text" placeholder="Title" required />
+        <input id="resource-url" type="url" placeholder="https://example.com" required />
+        <input id="resource-tag" type="text" placeholder="Tag (optional)" />
+        <button type="submit" class="btn primary">Add Resource</button>
+      </form>
+
+      <ul id="resource-list" class="item-list"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
